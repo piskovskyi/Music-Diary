@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/swiperefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.list.trend.TrendListFragment"
+    android:animateLayoutChanges="true"
+    >
+
+
+    <FrameLayout
+        android:id="@+id/noInternetMessage"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:background="@color/main_blue"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/white"
+            android:text="@string/no_internet_connection"
+            android:textAlignment="center"/>
+    </FrameLayout>
+
+    <com.google.android.material.carousel.MaskableFrameLayout
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="parent"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="110dp"
+        android:layout_marginBottom="80dp"
+        android:foreground="?attr/selectableItemBackground"
+        app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge"
+        android:animateLayoutChanges="true"
+        >
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/trend_thumbnail"/>
+    </com.google.android.material.carousel.MaskableFrameLayout>
+
+
+
+    <!--<TextView
+        android:id="@+id/textViewLabelOnlineTrends"
+        app:layout_constraintStart_toStartOf="@id/recyclerViewTrends"
+        app:layout_constraintBottom_toTopOf="@id/recyclerViewTrends"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/trends"
+        />-->
+
+    <view class="androidx.recyclerview.widget.RecyclerView"
+        android:id="@+id/recyclerViewTrends"
+        android:layout_width="340dp"
+        android:layout_height="530dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/noInternetMessage"
+        android:layout_marginBottom="260dp"
+
+        android:layout_marginTop="16dp"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/textViewTrendLastUpdate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recyclerViewTrends"
+        android:text="@string/last_update_label"
+        android:textSize="12sp"
+        android:layout_marginTop="4dp"
+        />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

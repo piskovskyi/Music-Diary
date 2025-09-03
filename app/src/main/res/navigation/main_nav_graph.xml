@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/newsFragment">
+
+    <fragment
+        android:id="@+id/newsFragment"
+        android:name="com.musicdiary.ui.article.NewsFragment"
+        tools:layout="@layout/fragment_news"
+        android:label=""
+        />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.musicdiary.ui.user.ProfileFragment"
+        tools:layout="@layout/fragment_profile"
+        android:label=""
+        />
+
+    <fragment
+        android:id="@+id/listFragment"
+        android:name="com.musicdiary.ui.list.ListFragment"
+        tools:layout="@layout/fragment_list"
+        android:label=""
+        >
+        <action
+            android:id="@+id/action_listFragment_to_addArtistFragment"
+            app:destination="@id/addArtistFragment" />
+        <action
+            android:id="@+id/action_listFragment_to_addAlbumFragment"
+            app:destination="@id/addAlbumFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addArtistFragment"
+        android:name="com.musicdiary.ui.list.artist.ArtistAddFragment"
+        android:label="fragment_add_artist"
+        tools:layout="@layout/fragment_add_artist" >
+        <action
+            android:id="@+id/action_addArtistFragment_to_listFragment"
+            app:destination="@id/listFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addAlbumFragment"
+        android:name="com.musicdiary.ui.list.album.AlbumAddFragment"
+        android:label="fragment_add_album"
+        tools:layout="@layout/fragment_add_album" >
+        <action
+            android:id="@+id/action_addAlbumFragment_to_listFragment"
+            app:destination="@id/listFragment" />
+    </fragment>
+</navigation>

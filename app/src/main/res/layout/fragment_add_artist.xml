@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.list.artist.ArtistAddFragment"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="@dimen/page_padding_top"
+    android:paddingBottom="@dimen/padding_bottom"
+    >
+
+    <!--app:thumbTint="@color/main_blue"
+    app:trackTint="@color/main_grey"-->
+
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/switchEditArtist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/buttonAddArtist"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="@string/edit"
+        style="@style/Widget.App.Switch"
+        />
+
+    <Button
+        android:id="@+id/buttonAddArtist"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/switchEditArtist"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+
+        android:text="@string/add"
+        android:backgroundTint="@color/main_blue"
+        android:layout_marginBottom="@dimen/margin_bottom"
+        />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+
+        app:layout_constraintTop_toBottomOf="@id/buttonAddArtist"
+        app:layout_constraintVertical_bias="0.0">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextSearchArtist"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/name"
+                android:inputType="text"
+                android:textColorHint="@color/main_grey"
+                app:layout_constraintEnd_toStartOf="@id/buttonSearchArtist"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholderText="@string/coldplay"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextSearchArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toStartOf="@id/buttonSearchArtist" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonSearchArtist"
+                style="?attr/materialIconButtonFilledStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/main_blue"
+                android:contentDescription="@string/add"
+                android:drawableTint="@color/white"
+                app:icon="@drawable/search"
+                app:iconSize="24dp"
+                app:layout_constraintBottom_toBottomOf="@id/inputTextSearchArtist"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/inputTextSearchArtist" />
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextArtistGenre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/artist_list_elements_margin_top"
+                android:hint="@string/genre"
+                android:inputType="text"
+                android:textColorHint="@color/main_grey"
+                app:boxStrokeColor="@color/main_blue"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/inputTextSearchArtist"
+                app:placeholderText="@string/rock"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextArtistGenre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextArtistCountry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/artist_list_elements_margin_top"
+                android:hint="@string/country"
+                android:inputType="text"
+                android:textColorHint="@color/main_grey"
+                app:hintEnabled="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/inputTextArtistGenre"
+                app:placeholderText="@string/england"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextArtistCountry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <!--<com.google.android.material.textview.MaterialTextView
+                android:id="@+id/viewTextArtistCountry"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                app:layout_constraintTop_toTopOf="@id/inputTextArtistCountry"
+                app:layout_constraintBottom_toBottomOf="@id/inputTextArtistCountry"
+                android:inputType="text"
+                android:text="@string/england"
+                android:textSize="24dp"
+                android:textAlignment="textStart"
+                />-->
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextArtistMood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/artist_list_elements_margin_top"
+                android:hint="@string/mood"
+                android:inputType="text"
+                android:textColorHint="@color/main_grey"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/inputTextArtistCountry"
+                app:placeholderText="@string/happy"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextArtistMood"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
+                    />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextArtistBiography"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/artist_list_elements_margin_top"
+                android:hint="@string/biography"
+                android:textColorHint="@color/main_grey"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/inputTextArtistMood"
+                app:placeholderText="@string/coldplay_bio_hint"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextArtistBiography"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:lines="8"
+                    android:minLines="5"
+                    android:overScrollMode="always"
+                    android:scrollbarStyle="insideInset"
+                    android:scrollbars="vertical" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputTextImageURL"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/artist_list_elements_margin_top"
+                android:hint="@string/image_url"
+                android:inputType="textUri"
+                android:textColorHint="@color/main_grey"
+                app:layout_constraintEnd_toStartOf="@id/buttonPickImage"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/inputTextArtistBiography"
+                app:placeholderText="@string/https"
+                app:placeholderTextColor="@color/main_grey">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextImageURL"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonPickImage"
+                style="?attr/materialIconButtonFilledStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/main_blue"
+                android:contentDescription="@string/pick_image"
+
+                android:drawableTint="@color/white"
+                app:icon="@drawable/image"
+                app:iconSize="24dp"
+
+                app:layout_constraintBottom_toBottomOf="@id/inputTextImageURL"
+
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/inputTextImageURL" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

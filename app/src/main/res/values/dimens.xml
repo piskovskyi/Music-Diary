@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="email_padding_start">48dp</dimen>
+    <dimen name="password_padding_start">48dp</dimen>
+    <dimen name="artist_list_elements_margin_top">8dp</dimen>
+    <dimen name="margin_bottom">100dp</dimen>
+    <dimen name="page_padding_top">50dp</dimen>
+    <dimen name="padding_bottom">90dp</dimen>
+    <dimen name="label_recyclerview_album_margin_bottom">4dp</dimen>
+</resources>

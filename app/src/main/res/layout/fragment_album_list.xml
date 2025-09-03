@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/swiperefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.list.artist.ArtistListFragment"
+    android:animateLayoutChanges="true"
+    >
+
+
+    <com.google.android.material.carousel.MaskableFrameLayout
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="110dp"
+        android:layout_marginBottom="80dp"
+        android:foreground="?attr/selectableItemBackground"
+        app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge"
+        android:animateLayoutChanges="true"
+        >
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/album_thumbnail"/>
+    </com.google.android.material.carousel.MaskableFrameLayout>
+
+
+    <TextView
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/recyclerViewAlbumsInDiary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/my_albums"
+        android:layout_marginBottom="@dimen/label_recyclerview_album_margin_bottom"
+        />
+
+    <view class="androidx.recyclerview.widget.RecyclerView"
+        android:id="@+id/recyclerViewAlbumsInDiary"
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:maxHeight="500dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+
+        android:layout_marginTop="36dp"
+        android:visibility="visible"
+        />
+
+    <TextView
+        android:id="@+id/textViewLabelOnlineAlbums"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/recyclerViewAlbums"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/all_albums"
+        android:layout_marginBottom="@dimen/label_recyclerview_album_margin_bottom"
+        />
+
+    <view class="androidx.recyclerview.widget.RecyclerView"
+        android:id="@+id/recyclerViewAlbums"
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:maxHeight="500dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="260dp"
+
+        android:layout_marginTop="16dp"
+        android:visibility="visible" />
+
+
+
+
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/buttonAddAlbum"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recyclerViewAlbums"
+        app:tint="@color/white"
+
+        android:contentDescription="@string/add"
+        app:srcCompat="@drawable/add"
+        android:foregroundTint="@color/white"
+
+        android:cropToPadding="false"
+        android:layout_marginTop="8dp"
+        android:text="@string/add"
+        android:layout_marginEnd="32dp"
+
+        android:backgroundTint="@color/main_blue"
+        android:drawableTint="@color/white"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

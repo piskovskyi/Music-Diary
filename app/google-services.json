@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "749996750062",
+    "project_id": "musicdiary-dd962",
+    "storage_bucket": "musicdiary-dd962.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:749996750062:android:c55785d389e0fb3b862fff",
+        "android_client_info": {
+          "package_name": "com.musicdiary"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzOGIRsJbMX3fBpYMmnKQkC48kmlZCEig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

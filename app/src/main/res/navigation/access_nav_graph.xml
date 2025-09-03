@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/accessFragment">
+    <fragment
+        android:id="@+id/accessFragment"
+        android:name="com.musicdiary.ui.user.AccessFragment"
+        android:label="fragment_access"
+        tools:layout="@layout/fragment_access" >
+        <action
+            android:id="@+id/action_accessFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.musicdiary.ui.user.RegisterFragment"
+        android:label="RegisterFragment" >
+        <action
+            android:id="@+id/action_registerFragment_to_accessFragment"
+            app:destination="@id/accessFragment" />
+    </fragment>
+</navigation>
